@@ -2,66 +2,26 @@ import { UserModel } from "../models/user.model.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 
-export const signUp = async (req, res) => {
+function session(user) {
+  return jwt.sign({_id:user._id},process.env.JWT_SECRET,{expiresIn:"7d"});
+}
+export async function signUp(req,res){
+  const {name,email,password}=req.body;
+  if(typeof name!=="string" || !name.trim() || typeof email!=="string" || !/^\S+@\S+\.\S+$/.test(email)
+    || typeof password!=="string" || password.length<8 || Buffer.byteLength(password)>72)
+    return res.status(400).json("Enter a name, valid email and password of at least 8 characters (max 72 bytes).");
   try {
-    const body = req.body;
-
-    const isUserExist = await UserModel.findOne({ email: body.email });
-    if (isUserExist) {
-      return res.status(400).json("User already exists");
-    }
-
-
-    const hashedPass = await bcrypt.hash(body.password, 10);
-
-  
-    const response = await UserModel.create({
-      name: body.name,
-      email: body.email,
-      password: hashedPass,
-    });
-
-  
-    const token = jwt.sign(
-      {
-        email: response.email,
-        name: response.name,
-        _id: response._id,
-      },
-      "SECRET_WORD",
-      { expiresIn: "7d" }
-    );
-    return res.status(200).json(token);
-
-  } catch (error) {
-    console.log("Үүссэн алдаа:", error);
-    return res.status(500).json({ message: error.message });
+    const user=await UserModel.create({name,email,password:await bcrypt.hash(password,10)});
+    res.json(session(user));
+  } catch(error){
+    if(error.code===11000)return res.status(409).json("Email already registered. Please log in.");
+    res.status(500).json("Could not create account.");
   }
-};
-
-export const login = async (req, res) => {
-  const body = req.body;
-
-  const user = await UserModel.findOne({
-    email: body.email,
-  }).select("+password");
-
-
-  if (!user) return res.status(400).json("User not found");
-
-  const isValid = await bcrypt.compare(body.password, user.password);
-
-  if (!isValid) return res.status(400).json("wrong password");
-
-  const token = await jwt.sign(
-    {
-      email: user.email,
-      name: user.name,
-      _id: user._id,
-    },
-    "SECRET_WORD",
-    { expiresIn: "30d" },
-  );
-
-  return res.status(200).json(token);
-};
+}
+export async function login(req,res){
+  const {email,password}=req.body;
+  const user=typeof email==="string" && await UserModel.findOne({email}).select("+password");
+  if(!user || typeof password!=="string" || !await bcrypt.compare(password,user.password))
+    return res.status(401).json("Incorrect email or password.");
+  res.json(session(user));
+}

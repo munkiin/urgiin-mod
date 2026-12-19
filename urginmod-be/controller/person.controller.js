@@ -59,6 +59,9 @@ export const addRelative = async (req, res) => {
       return res.status(404).json({ message: "Холбох хүн олдсонгүй" });
     }
 
+    if (!["parent","child","sibling"].includes(relationType) || (relationType==="sibling" && !targetPerson.parents.length)) {
+      return res.status(400).json({message:"Add a parent before adding siblings."});
+    }
     const newPerson = await PersonModel.create({
       treeId: req.user.treeId,
       fullName,
@@ -167,3 +170,33 @@ export const updatePerson = async (req, res) => {
     return res.status(400).json({ message: error.message });
   }
 };
+// The initial form submits the entire household in one request.
+export async function createHousehold(req,res){
+  const {treeId,role}=req.user;
+  if(!treeId || role!=="admin")return res.sendStatus(403);
+  if(await PersonModel.exists({treeId}))return res.status(409).json({message:"Select an existing person first."});
+  const {self,father,mother,paternalGrandfather,paternalGrandmother,maternalGrandfather,maternalGrandmother,siblings=[]}=req.body;
+  if(!self || !Array.isArray(siblings) || (!father && (paternalGrandfather||paternalGrandmother)) ||
+     (!mother && (maternalGrandfather||maternalGrandmother)) || (siblings.length && !father && !mother))
+    return res.status(400).json({message:"Add the corresponding parent before grandparents or siblings."});
+  const people=[];
+  function add(data,gender,children=[]){
+    if(!data)return;
+    const p=new PersonModel({treeId,createdBy:req.user._id,fullName:data.fullName,
+      birthYear:data.birthYear,gender:gender||data.gender||"other"});
+    for(const child of children){child.parents.push(p._id);p.children.push(child._id)}
+    people.push(p);
+    return p;
+  }
+  try{
+    const me=add(self);
+    me.userId=req.user._id;
+    const children=[me,...siblings.map(s=>add(s))];
+    const dad=add(father,"male",children),mom=add(mother,"female",children);
+    add(paternalGrandfather,"male",[dad]);add(paternalGrandmother,"female",[dad]);
+    add(maternalGrandfather,"male",[mom]);add(maternalGrandmother,"female",[mom]);
+    await PersonModel.insertMany(people);
+    await UserModel.updateOne({_id:req.user._id},{personId:me._id});
+    res.status(201).json(people);
+  }catch{res.status(400).json({message:"Check the names and years in the form."})}
+}
