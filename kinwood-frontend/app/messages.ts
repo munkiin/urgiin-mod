@@ -118,7 +118,27 @@ const entries: [string,string,string?][] = [
   ["Холбох хүн олдсонгүй","Person not found."],
   ["Та ургийн модонд нэгдээгүй байна","You have not joined a tree."],
   ["Эхлээд ургийн модонд нэгдэнэ үү","Join a family tree first."],
-  ["Хүсэлтийг гүйцэтгэж чадсангүй.","Request failed."]
+  ["Хүсэлтийг гүйцэтгэж чадсангүй.","Request failed."],
+  ["Хамаатан нэмэх","Add relatives"],
+  ["Нэвтрэх кодууд","Login codes"],
+  ["Холболтын санал","Match suggestions"],
+  ["Өөрчлөлтийн түүх","Change history"],
+  ["Цэс","Menu"],
+  ["Хаах","Close"],
+  ["Харагдац","View"],
+  ["Мод","Tree"],
+  ["Үеээр","By generation"],
+  ["Үндсэн хүн:","Root person:"],
+  ["Овог нэр *","Full name *"],
+  ["Эрэгтэй","Male"],
+  ["Эмэгтэй","Female"],
+  ["Бусад","Other"],
+  ["Төрсөн он","Birth year"],
+  ["Болих","Cancel"],
+  ["Нэмэх","Add"],
+  ["Хадгалж байна...","Saving..."],
+  ["Нэмэхэд алдаа гарлаа.","Could not add this person."],
+  ["Энэ ургийн модонд хараахан хүн бүртгэгдээгүй байна.","No one has been added to this family tree yet."]
 ];
 export const messages=new Map<string,[string,string]>();
 for(const [mn,en,original] of entries){

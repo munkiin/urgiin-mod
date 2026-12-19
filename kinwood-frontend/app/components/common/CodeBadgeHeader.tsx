@@ -10,12 +10,14 @@ interface CodeBadgeHeaderProps {
   treeName?: string;
   adminCode?: string;
   memberCode?: string;
+  hideCodes?: boolean;
 }
 
 export function CodeBadgeHeader({
   treeName,
   adminCode,
   memberCode,
+  hideCodes = false,
 }: CodeBadgeHeaderProps) {
   const {t}=useLanguage();
   const { code, role, isAdmin, activeTree, clearSession } = useFamilyCode();
@@ -61,6 +63,8 @@ export function CodeBadgeHeader({
       </div>
 
       <div className="flex flex-wrap items-center gap-2 text-xs">
+        {!hideCodes && (
+          <>
         {displayAdminCode && (
           <Button
             type="button"
@@ -87,11 +91,46 @@ export function CodeBadgeHeader({
           </Button>
         )}
 
+          </>
+        )}
+
         <a href="/">7 Generation</a><button onClick={()=>{signOut()}}>{t("Log out")}</button>
         <Button type="button" size="sm" variant="ghost" onClick={handleLeave}>
           {t("Switch code")}
         </Button>
       </div>
     </header>
+  );
+}
+
+export function CodeCopyButtons() {
+  const { activeTree } = useFamilyCode();
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const items = [
+    { key: "admin", label: "Admin", value: activeTree?.adminCode },
+    { key: "member", label: "Member", value: activeTree?.memberCode },
+  ].filter((i) => i.value);
+
+  return (
+    <div className="space-y-2">
+      {items.map((i) => (
+        <Button
+          key={i.key}
+          type="button"
+          size="sm"
+          variant="outline"
+          className="w-full justify-start"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(i.value as string);
+              setCopiedKey(i.key);
+              setTimeout(() => setCopiedKey(null), 1500);
+            } catch {}
+          }}
+        >
+          {copiedKey === i.key ? "Хуулагдлаа!" : `${i.label}: ${i.value}`}
+        </Button>
+      ))}
+    </div>
   );
 }
