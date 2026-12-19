@@ -1,5 +1,6 @@
 "use client";
 
+import {useLanguage} from "@/app/language";
 import { Person } from "../../types/person.type";
 
 interface PersonCardProps {
@@ -15,6 +16,7 @@ export function PersonCard({
   onSelect,
   getNameById,
 }: PersonCardProps) {
+  const {t}=useLanguage();
   const parents = person.parents ?? [];
   const children = person.children ?? [];
 
@@ -34,27 +36,27 @@ export function PersonCard({
           <h3 className="font-bold text-slate-900 text-sm">{person.fullName}</h3>
           {person.gender && (
             <p className="text-[11px] text-slate-400 capitalize">
-              {person.gender}
+              {t(person.gender==="male"?"Male":person.gender==="female"?"Female":"Other")}
             </p>
           )}
         </div>
         <span className="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">
-          {person.birthYear ?? "Он тодорхойгүй"}
+          {person.birthYear ?? t("Year unknown")}
         </span>
       </div>
 
       <div className="mt-3 pt-2.5 border-t border-slate-100 text-xs text-slate-600 space-y-1">
         <p>
-          <span className="font-semibold text-slate-700">Эцэг/Эх:</span>{" "}
+          <span className="font-semibold text-slate-700">{t("Parents")}:</span>{" "}
           {parents.length > 0
             ? parents.map(getNameById).join(", ")
-            : "Бүртгэлгүй"}
+            : t("None listed")}
         </p>
         <p>
-          <span className="font-semibold text-slate-700">Хүүхдүүд:</span>{" "}
+          <span className="font-semibold text-slate-700">{t("Children")}:</span>{" "}
           {children.length > 0
             ? children.map(getNameById).join(", ")
-            : "Бүртгэлгүй"}
+            : t("None listed")}
         </p>
       </div>
     </div>

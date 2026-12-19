@@ -1,5 +1,6 @@
 "use client";
 
+import {useLanguage} from "@/app/language";
 import { useState } from "react";
 import { signOut } from "../../services/api";
 import { Button } from "@/components/ui/button";
@@ -16,10 +17,11 @@ export function CodeBadgeHeader({
   adminCode,
   memberCode,
 }: CodeBadgeHeaderProps) {
+  const {t}=useLanguage();
   const { code, role, isAdmin, activeTree, clearSession } = useFamilyCode();
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const displayTreeName = treeName || activeTree?.name || "Ургийн мод";
+  const displayTreeName = treeName || activeTree?.name || t("Family tree");
   const displayAdminCode = adminCode || activeTree?.adminCode;
   const displayMemberCode = memberCode || activeTree?.memberCode;
 
@@ -50,11 +52,11 @@ export function CodeBadgeHeader({
                 : "bg-slate-100 text-slate-700"
             }`}
           >
-            {(role || "member").toUpperCase()}
+            {t(isAdmin?"Admin":"Member")}
           </span>
         </div>
         <p className="text-xs text-slate-500">
-          {code ? `Идэвхтэй код: ${code}` : "Код бүртгэгдээгүй"}
+          {code ? `${t("Active code")}: ${code}` : t("No code saved")}
         </p>
       </div>
 
@@ -67,8 +69,8 @@ export function CodeBadgeHeader({
             onClick={() => handleCopy("admin", displayAdminCode)}
           >
             {copiedKey === "admin"
-              ? "Хуулагдлаа!"
-              : `Admin: ${displayAdminCode}`}
+              ? t("Copied!")
+              : `${t("Admin")}: ${displayAdminCode}`}
           </Button>
         )}
 
@@ -80,14 +82,14 @@ export function CodeBadgeHeader({
             onClick={() => handleCopy("member", displayMemberCode)}
           >
             {copiedKey === "member"
-              ? "Хуулагдлаа!"
-              : `Member: ${displayMemberCode}`}
+              ? t("Copied!")
+              : `${t("Member")}: ${displayMemberCode}`}
           </Button>
         )}
 
-        <a href="/">Kinwood</a><button onClick={()=>{signOut()}}>Log out</button>
+        <a href="/">7 Generation</a><button onClick={()=>{signOut()}}>{t("Log out")}</button>
         <Button type="button" size="sm" variant="ghost" onClick={handleLeave}>
-          Код солих
+          {t("Switch code")}
         </Button>
       </div>
     </header>

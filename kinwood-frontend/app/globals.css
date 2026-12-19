@@ -140,3 +140,50 @@
 body:has(form input[type=email]) {background:#f6f3e8}
 form:has(input[type=email]){background:white;box-shadow:0 15px 55px #244f3810}
 form button[type=submit]{background:#254e38;color:white}
+
+.language-bar{display:flex;justify-content:flex-end;background:#f7f3e8;padding:12px 5%}
+.language-switch,.kinwood .nav .language-switch{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font:600 13px/1.2 Arial,sans-serif;border:1px solid #35594152;
+  border-radius:24px;padding:9px 13px;background:#fcfaefdf;color:#214931;cursor:pointer
+}
+.language-switch:hover,.kinwood .nav .language-switch:hover{background:#e1eadb}
+.language-switch b{display:none}
+.kinwood .brand{white-space:nowrap;letter-spacing:-.7px}
+.kinwood .nav{gap:clamp(12px,2vw,28px)}
+.kinwood[lang=mn] .hero h1{font-size:clamp(62px,7.35vw,113px);line-height:1.04}
+.kinwood[lang=mn] .hero-copy{max-width:52%}
+.kinwood[lang=mn] .hero p{max-width:400px}
+.kinwood .nav a,.kinwood .nav button{white-space:nowrap}
+@media(max-width:1000px){.kinwood .nav a[href="#facts"]{display:none}}
+@media(max-width:760px){
+  .kinwood[lang=mn] .hero-copy{max-width:90%}
+  .kinwood[lang=mn] .hero h1{font-size:clamp(43px,11.7vw,75px)}
+  .kinwood .hero p{margin:16px 0}
+  .kinwood .nav .language-switch{padding:8px}
+  .kinwood .language-switch span{display:none}
+  .kinwood .language-switch b{display:inline}
+}
+@media(max-width:520px){
+  .kinwood header{padding:16px 4%}
+  .kinwood .brand{font-size:18px;gap:5px}
+  .kinwood .mark{width:26px;height:26px;font-size:16px}
+  .kinwood .nav{font-size:12px;gap:9px}
+  .kinwood .nav .button{padding:10px 9px}
+  .kinwood .nav .language-switch{font-size:11px;gap:4px;padding:7px}
+  .kinwood .actions{font-size:14px;gap:12px}
+  .kinwood .actions .button{padding:12px 14px}
+}
+@media(max-width:390px){
+  .kinwood .language-switch svg{display:none}
+  .kinwood .nav{gap:7px}
+  .kinwood .brand .mark{display:none}
+}
+@media(max-width:355px){
+  .kinwood header{padding-inline:3%}
+  .kinwood .brand{font-size:16px}
+  .kinwood .nav{font-size:11px;gap:5px}
+  .kinwood .nav .button{padding-inline:7px}
+  .kinwood .actions{font-size:13px}
+  .kinwood .actions .button{padding-inline:10px}
+}

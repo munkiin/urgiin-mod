@@ -1,5 +1,6 @@
 "use client";
 
+import {useLanguage} from "@/app/language";
 import {signOut} from "../services/api";
 import { ChangeEvent, FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -10,6 +11,7 @@ import { treeService } from "../services/tree.service";
 import { Tree } from "../types/tree.type";
 
 export default function HomePage() {
+  const {t}=useLanguage();
   const router = useRouter();
   const { setSession } = useFamilyCode();
 
@@ -26,7 +28,7 @@ export default function HomePage() {
     e.preventDefault();
     const trimmed = joinCode.trim();
     if (!trimmed) {
-      setError("Гэр бүлийн кодоо оруулна уу.");
+      setError(t("Enter your family code."));
       return;
     }
 
@@ -38,7 +40,7 @@ export default function HomePage() {
       router.push("/tree");
     } catch (err: unknown) {
       setError(
-        err instanceof Error ? err.message : "Код шалгахад алдаа гарлаа."
+        err instanceof Error ? err.message : t("Could not verify the code.")
       );
     } finally {
       setLoadingAction(null);
@@ -49,7 +51,7 @@ export default function HomePage() {
     e.preventDefault();
     const trimmedName = newTreeName.trim();
     if (!trimmedName) {
-      setError("Шинэ ургийн модны нэрийг оруулна уу.");
+      setError(t("Enter a name for your family tree."));
       return;
     }
 
@@ -64,7 +66,7 @@ export default function HomePage() {
       router.push("/tree");
     } catch (err: unknown) {
       setError(
-        err instanceof Error ? err.message : "Мод үүсгэхэд алдаа гарлаа."
+        err instanceof Error ? err.message : t("Could not create the tree.")
       );
     } finally {
       setLoadingAction(null);
@@ -76,17 +78,17 @@ export default function HomePage() {
     <main className="min-h-screen flex items-center justify-center p-6">
       <div className="w-full max-w-4xl space-y-6">
         <div className="text-center space-y-1">
-          <a href="/" className="text-emerald-800">← kinwood.</a>
-          <button className="ml-5" onClick={()=>{signOut()}}>Log out</button>
-          <h1 className="text-3xl font-bold text-slate-900">Ургийн Мод</h1>
+          <a href="/" className="text-emerald-800">← 7 Generation</a>
+          <button className="ml-5" onClick={()=>{signOut()}}>{t("Log out")}</button>
+          <h1 className="text-3xl font-bold text-slate-900">{t("Family tree")}</h1>
           <p className="text-sm text-slate-500">
-            Гэр бүлийн кодоор нэвтрэх эсвэл шинэ ургийн мод үүсгэнэ үү
+            {t("Join with a family code or create a new tree.")}
           </p>
         </div>
 
         {error && (
           <div className="bg-red-50 border border-red-200 text-red-600 text-sm p-3 rounded-xl">
-            {error}
+            {t(error)}
           </div>
         )}
 
@@ -97,15 +99,15 @@ export default function HomePage() {
           >
             <div className="space-y-1">
               <h2 className="text-lg font-bold text-slate-900">
-                Кодоор орох
+                {t("Join with a code")}
               </h2>
               <p className="text-xs text-slate-500">
-                Admin эсвэл Member кодоо хийж модонд орно
+                {t("Enter your admin or member code.")}
               </p>
             </div>
 
             <Input
-              placeholder="Жишээ нь: ADM-1234 эсвэл MEM-5678"
+              placeholder={t("Family code")}
               value={joinCode}
               onChange={(e: ChangeEvent<HTMLInputElement>) =>
                 setJoinCode(e.target.value)
@@ -117,7 +119,7 @@ export default function HomePage() {
               disabled={loadingAction !== null}
               className="w-full"
             >
-              {loadingAction === "join" ? "Шалгаж байна..." : "Мод руу орох"}
+              {loadingAction === "join" ? t("Checking…") : t("Join tree")}
             </Button>
           </form>
 
@@ -127,15 +129,15 @@ export default function HomePage() {
           >
             <div className="space-y-1">
               <h2 className="text-lg font-bold text-slate-900">
-                Шинэ мод үүсгэх
+                {t("Create a new tree")}
               </h2>
               <p className="text-xs text-slate-500">
-                Шинэ ургийн мод үүсгэж Admin эрхээр эхэлнэ
+                {t("You’ll be the admin of the new tree.")}
               </p>
             </div>
 
             <Input
-              placeholder="Ургийн модны нэр"
+              placeholder={t("Family tree name")}
               value={newTreeName}
               onChange={(e: ChangeEvent<HTMLInputElement>) =>
                 setNewTreeName(e.target.value)
@@ -148,7 +150,7 @@ export default function HomePage() {
               disabled={loadingAction !== null}
               className="w-full"
             >
-              {loadingAction === "create" ? "Үүсгэж байна..." : "Шинэ мод үүсгэх"}
+              {loadingAction === "create" ? t("Creating…") : t("Create a new tree")}
             </Button>
           </form>
         </div>

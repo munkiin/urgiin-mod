@@ -14,13 +14,13 @@ async function probe(address, matches) {
   } catch (error) {
     if (error.cause?.code === "ECONNREFUSED") return false;
   }
-  throw new Error("Could not verify Kinwood at " + address + ". Check the existing service before restarting.");
+  throw new Error("Could not verify 7 Generation at " + address + ". Check the existing service before restarting.");
 }
 
 async function start() {
   const apiReady = await probe("http://127.0.0.1:8081/tree/my",
     (status, body) => status === 401 && body.includes("not have token"));
-  const webReady = await probe(url, (status, body) => status === 200 && body.includes("Kinwood") && body.includes('id="meadow"'));
+  const webReady = await probe(url, (status, body) => status === 200 && body.includes("7 Generation") && body.includes('id="meadow"'));
   if (!apiReady) {
     api = fork("../urginmod-be/server.js", [], {env:{...process.env, API_PORT:"8081"}});
     api.once("exit", code => {
@@ -29,13 +29,13 @@ async function start() {
     });
     await Promise.race([
       once(api,"message"),
-      once(api,"exit").then(() => { throw new Error("Kinwood API stopped during startup."); })
+      once(api,"exit").then(() => { throw new Error("7 Generation API stopped during startup."); })
     ]);
   } else {
-    console.log("Using the running Kinwood API and database.");
+    console.log("Using the running 7 Generation API and database.");
   }
   if (webReady) {
-    console.log("Kinwood is running at http://localhost:" + port);
+    console.log("7 Generation is running at http://localhost:" + port);
     return;
   }
   web = fork(require.resolve("next/dist/bin/next"), [

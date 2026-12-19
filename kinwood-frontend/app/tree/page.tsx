@@ -1,5 +1,6 @@
 "use client";
 
+import {useLanguage} from "@/app/language";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useFamilyCode } from "../context/FamilyCodeContext";
@@ -24,6 +25,7 @@ function unwrapList<T>(res: T[] | Record<string, unknown>, key: string): T[] {
 }
 
 export default function TreePage() {
+  const {t,mn}=useLanguage();
   const router = useRouter();
   const { setSession, isAdmin, activeTree } = useFamilyCode();
 
@@ -53,7 +55,7 @@ export default function TreePage() {
         setError(
           peopleRes.reason instanceof Error
             ? peopleRes.reason.message
-            : "Хүмүүсийн мэдээлэл татахад алдаа гарлаа."
+            : t("Could not load family members.")
         );
       }
 
@@ -85,11 +87,11 @@ export default function TreePage() {
       if(!tree){router.replace("/family");return}
       setSession(tree.adminCode||tree.memberCode||"",role,tree);
       setReady(true);
-    }).catch(()=>{if(!paused)setError("Cannot open your tree. Check the server and reload.")});
+    }).catch(()=>{if(!paused)setError(t("Cannot open your tree. Check the server and reload."))});
     return ()=>{paused=true};
   },[router,setSession]);
   useEffect(()=>{if(ready && treeId)refreshAll()},[ready,treeId,refreshAll]);
-  if(!ready)return <main className="p-10">{error||"Opening your family tree…"}</main>;
+  if(!ready)return <main className="p-10">{t(error)||t("Opening your family tree…")}</main>;
 
 
   return (
@@ -99,7 +101,7 @@ export default function TreePage() {
 
         {error && (
           <div className="bg-red-50 border border-red-200 text-red-600 text-xs p-3.5 rounded-2xl">
-            {error}
+            {t(error)}
           </div>
         )}
 
@@ -108,7 +110,7 @@ export default function TreePage() {
           <section className="lg:col-span-7 space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold text-slate-900">
-                Ургийн мод ({people.length} хүн)
+                {t("Family tree")} ({people.length} {mn?"хүн":people.length===1?"person":"people"})
               </h2>
               {selectedPersonId && (
                 <button
@@ -116,14 +118,14 @@ export default function TreePage() {
                   onClick={() => setSelectedPersonId(null)}
                   className="text-xs text-slate-500 hover:text-slate-800 underline"
                 >
-                  Сонголт арилгах
+                  {t("Clear selection")}
                 </button>
               )}
             </div>
 
             {loading ? (
               <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-xs text-slate-400">
-                Ургийн модыг ачааллаж байна...
+                {t("Loading family tree…")}
               </div>
             ) : (
               <TreeView

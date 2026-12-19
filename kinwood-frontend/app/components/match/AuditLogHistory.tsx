@@ -1,5 +1,6 @@
 "use client";
 
+import {useLanguage} from "@/app/language";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { AuditLog } from "../../types/audit-log.type";
@@ -16,6 +17,7 @@ export function AuditLogHistory({
   isAdmin,
   onReverted,
 }: AuditLogHistoryProps) {
+  const {t,mn}=useLanguage();
   const [revertingId, setRevertingId] = useState<string | null>(null);
   const [error, setError] = useState("");
 
@@ -27,7 +29,7 @@ export function AuditLogHistory({
       onReverted?.();
     } catch (err: unknown) {
       setError(
-        err instanceof Error ? err.message : "Буцаахад алдаа гарлаа."
+        err instanceof Error ? err.message : t("Could not undo this change.")
       );
     } finally {
       setRevertingId(null);
@@ -37,18 +39,18 @@ export function AuditLogHistory({
   return (
     <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
       <h2 className="text-base font-bold text-slate-900">
-        Өөрчлөлтийн түүх ({logs.length})
+        {t("Change history (")}{logs.length})
       </h2>
 
       {error && (
         <div className="bg-red-50 border border-red-200 text-red-600 text-xs p-2.5 rounded-xl">
-          {error}
+          {t(error)}
         </div>
       )}
 
       {logs.length === 0 ? (
         <p className="text-xs text-slate-400 py-4 text-center">
-          Түүх одоогоор хоосон байна.
+          {t("No changes yet.")}
         </p>
       ) : (
         <div className="space-y-2.5 max-h-96 overflow-y-auto pr-1">
@@ -62,11 +64,11 @@ export function AuditLogHistory({
               >
                 <div className="space-y-1 text-xs">
                   <p className="font-semibold text-slate-800">
-                    {log.description || log.action}
+                    {log.description?.replace(/Match confirmed$|Match rejected$/, value=>t(value)) || t(log.action)}
                   </p>
                   <p className="text-[11px] text-slate-400">
-                    {new Date(log.createdAt).toLocaleString("mn-MN")}
-                    {log.isReverted ? " • Буцаагдсан" : ""}
+                    {new Date(log.createdAt).toLocaleString(mn?"mn-MN":"en-US")}
+                    {log.isReverted ? " • "+t("reverted") : ""}
                   </p>
                 </div>
 
@@ -78,7 +80,7 @@ export function AuditLogHistory({
                     disabled={revertingId === log._id}
                     onClick={() => handleRevert(log._id)}
                   >
-                    {revertingId === log._id ? "..." : "Буцаах"}
+                    {revertingId === log._id ? "..." : t("Undo")}
                   </Button>
                 )}
               </div>

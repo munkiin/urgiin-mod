@@ -1,5 +1,6 @@
 "use client";
 
+import {useLanguage} from "@/app/language";
 import { FormEvent, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -23,6 +24,7 @@ export function AddRelativesForm({
   targetPersonId,
   onSuccess,
 }: AddRelativesFormProps) {
+  const {t}=useLanguage();
   const [selfName, setSelfName] = useState("");
   const [selfGender, setSelfGender] = useState<Gender>("male");
   const [selfBirthYear, setSelfBirthYear] = useState("");
@@ -72,7 +74,7 @@ export function AddRelativesForm({
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!selfName.trim()) {
-      setError("Өөрийн нэрийг оруулна уу.");
+      setError(t("Enter your name."));
       return;
     }
 
@@ -131,7 +133,7 @@ export function AddRelativesForm({
 
     try {
       await personService.addRelatives(payload);
-      setSuccessMsg("Мэдээлэл амжилттай нэмэгдлээ.");
+      setSuccessMsg(t("Family members added."));
       setSelfName("");
       setSelfBirthYear("");
       setFatherName("");
@@ -146,7 +148,7 @@ export function AddRelativesForm({
       onSuccess?.();
     } catch (err: unknown) {
       setError(
-        err instanceof Error ? err.message : "Хамаатан нэмэхэд алдаа гарлаа."
+        err instanceof Error ? err.message : t("Could not add family members.")
       );
     } finally {
       setSubmitting(false);
@@ -161,32 +163,32 @@ export function AddRelativesForm({
     >
       <div>
         <h2 className="text-base font-bold text-slate-900">
-          Удам угсаа нэмэх форм
+          {t("Add your family")}
         </h2>
         <p className="text-xs text-slate-500">
-          Өөрийн мэдээлэл, эцэг/эх, дээд үеийн өвөг/эмэг болон ах эгч дүүс
+          {t("Enter details for yourself, your parents, grandparents and siblings.")}
         </p>
       </div>
 
       {error && (
         <div className="bg-red-50 border border-red-200 text-red-600 text-xs p-3 rounded-xl">
-          {error}
+          {t(error)}
         </div>
       )}
 
       {successMsg && (
         <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs p-3 rounded-xl">
-          {successMsg}
+          {t(successMsg)}
         </div>
       )}
 
       {/* Өөрөө */}
       <div className="space-y-2.5">
         <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600">
-          1. Өөрийн мэдээлэл (*)
+          {t("1. Your details (*)")}
         </h3>
         <Input
-          placeholder="Овог нэр *"
+          placeholder={t("Full name *")}
           value={selfName}
           onChange={(e) => setSelfName(e.target.value)}
         />
@@ -196,13 +198,13 @@ export function AddRelativesForm({
             onChange={(e) => setSelfGender(e.target.value as Gender)}
             className="h-9 rounded-md border border-slate-200 bg-white px-3 text-xs text-slate-800"
           >
-            <option value="male">Эрэгтэй</option>
-            <option value="female">Эмэгтэй</option>
-            <option value="other">Бусад</option>
+            <option value="male">{t("Male")}</option>
+            <option value="female">{t("Female")}</option>
+            <option value="other">{t("Other")}</option>
           </select>
           <Input
             type="number"
-            placeholder="Төрсөн он"
+            placeholder={t("Birth year")}
             value={selfBirthYear}
             onChange={(e) => setSelfBirthYear(e.target.value)}
           />
@@ -212,28 +214,28 @@ export function AddRelativesForm({
       {/* Эцэг / Эх */}
       <div className="space-y-2.5 pt-3 border-t border-slate-100">
         <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600">
-          2. Эцэг, эх (Дээш 1-р үе)
+          {t("2. Parents")}
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <Input
-            placeholder="Аавын нэр"
+            placeholder={t("Father’s name")}
             value={fatherName}
             onChange={(e) => setFatherName(e.target.value)}
           />
           <Input
             type="number"
-            placeholder="Аавын төрсөн он"
+            placeholder={t("Father’s birth year")}
             value={fatherBirthYear}
             onChange={(e) => setFatherBirthYear(e.target.value)}
           />
           <Input
-            placeholder="Ээжийн нэр"
+            placeholder={t("Mother’s name")}
             value={motherName}
             onChange={(e) => setMotherName(e.target.value)}
           />
           <Input
             type="number"
-            placeholder="Ээжийн төрсөн он"
+            placeholder={t("Mother’s birth year")}
             value={motherBirthYear}
             onChange={(e) => setMotherBirthYear(e.target.value)}
           />
@@ -243,26 +245,26 @@ export function AddRelativesForm({
       {/* Дээш 2-р үе (Өвөг / Эмэг) */}
       <div className="space-y-2.5 pt-3 border-t border-slate-100">
         <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600">
-          3. Өвөг, эмэг эх (Дээш 2-р үе)
+          {t("3. Grandparents")}
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <Input
-            placeholder="Эцгийн талын өвөө"
+            placeholder={t("Paternal grandfather")}
             value={paternalGfName}
             onChange={(e) => setPaternalGfName(e.target.value)}
           />
           <Input
-            placeholder="Эцгийн талын эмээ"
+            placeholder={t("Paternal grandmother")}
             value={paternalGmName}
             onChange={(e) => setPaternalGmName(e.target.value)}
           />
           <Input
-            placeholder="Эхийн талын өвөө"
+            placeholder={t("Maternal grandfather")}
             value={maternalGfName}
             onChange={(e) => setMaternalGfName(e.target.value)}
           />
           <Input
-            placeholder="Эхийн талын эмээ"
+            placeholder={t("Maternal grandmother")}
             value={maternalGmName}
             onChange={(e) => setMaternalGmName(e.target.value)}
           />
@@ -273,7 +275,7 @@ export function AddRelativesForm({
       <div className="space-y-2.5 pt-3 border-t border-slate-100">
         <div className="flex items-center justify-between">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600">
-            4. Ах, эгч, дүүс
+            {t("4. Siblings")}
           </h3>
           <Button
             type="button"
@@ -281,7 +283,7 @@ export function AddRelativesForm({
             variant="outline"
             onClick={addSiblingRow}
           >
-            + Нэмэх
+            {t("+ Add")}
           </Button>
         </div>
 
@@ -289,7 +291,7 @@ export function AddRelativesForm({
           <div key={idx} className="grid grid-cols-12 gap-2 items-center">
             <Input
               className="col-span-5"
-              placeholder="Нэр"
+              placeholder={t("Name")}
               value={sib.fullName}
               onChange={(e) => updateSibling(idx, { fullName: e.target.value })}
             />
@@ -300,14 +302,14 @@ export function AddRelativesForm({
               }
               className="col-span-3 h-9 rounded-md border border-slate-200 bg-white px-2 text-xs"
             >
-              <option value="male">Эр</option>
-              <option value="female">Эм</option>
-              <option value="other">Бусад</option>
+              <option value="male">{t("M")}</option>
+              <option value="female">{t("F")}</option>
+              <option value="other">{t("Other")}</option>
             </select>
             <Input
               type="number"
               className="col-span-2"
-              placeholder="Он"
+              placeholder={t("Year")}
               value={sib.birthYear}
               onChange={(e) =>
                 updateSibling(idx, { birthYear: e.target.value })
@@ -320,14 +322,14 @@ export function AddRelativesForm({
               className="col-span-2 text-red-600"
               onClick={() => removeSibling(idx)}
             >
-              Хасах
+              {t("Remove")}
             </Button>
           </div>
         ))}
       </div>
 
       <Button type="submit" disabled={submitting} className="w-full">
-        {submitting ? "Хадгалж байна..." : "Ургийн модонд нэмэх"}
+        {submitting ? t("Saving…") : t("Add to family tree")}
       </Button>
     </form>
   );

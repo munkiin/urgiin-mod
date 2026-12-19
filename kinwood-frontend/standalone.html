@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kinwood — Every family has roots</title>
+<html lang="mn"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7 Generation — Ургийн мод</title>
 <style>body{margin:0}*{margin:0;padding:0}button{border:0;background:none}
 .kinwood {
   &{--ink:#233c2e;--soft:#657364;--paper:#f7f3e8;--cream:#fdfaf2;--green:#254e38;--gold:#c19355;--line:#d8d9c7}*{box-sizing:border-box}html{scroll-behavior:smooth}&{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Arial,sans-serif}button,input,select{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:inherit;text-decoration:none}header{position:absolute;z-index:2;top:0;left:0;right:0;padding:26px 6%;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{display:flex;gap:10px;align-items:center;font:700 25px Georgia,serif;letter-spacing:-1.3px}.mark{width:34px;height:34px;background:#284e38;border-radius:50%;display:grid;place-items:center;color:#f4e9cb;font-size:21px}.nav{display:flex;gap:30px;font-size:14px;align-items:center}.nav a:hover{text-decoration:underline}.button{border:0;color:#fff;background:var(--green);border-radius:5px;padding:13px 22px;display:inline-flex;align-items:center;justify-content:center;line-height:1.4;transition:background .2s,transform .2s;font-weight:600;font-size:15px}.button:hover{background:#183f2b;transform:translateY(-1px)}.button.secondary{background:transparent;color:var(--green);border:1px solid #78907d}.button.secondary:hover{background:#e4e8d8}.hero{min-height:790px;height:100svh;max-height:1000px;position:relative;overflow:hidden;display:flex;align-items:center}.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(249,246,232,.96) 0%,rgba(249,246,232,.94) 28%,rgba(249,246,232,.56) 48%,transparent 68%);pointer-events:none}.hero-copy{position:relative;z-index:1;margin:70px 0 0 8%;max-width:540px;padding:30px 20px 35px 0}.eyebrow{font-size:12px;letter-spacing:2.8px;text-transform:uppercase;font-weight:700;color:#6e7b5d}.hero h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.055em;line-height:.98;margin:20px 0}.hero h1{font-size:clamp(67px,8.2vw,130px)}.hero h1 em{font-weight:400;color:#55734b}.hero p{max-width:365px;font-size:18px;color:#526150;line-height:1.65;margin:24px 0 30px}.hero .actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.subtle{font-size:14px;color:#596d59}.bottom-note{position:absolute;bottom:30px;right:5%;z-index:1;color:#fff;background:#27482baf;padding:7px 12px;border-radius:30px;font-size:12px;letter-spacing:.5px}.story{padding:105px 8%;background:#f8f4e9;display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}.story h2,.intro h2{font-size:clamp(43px,6vw,83px);margin:16px 0 22px}.story p,.intro p{color:var(--soft);font-size:17px;max-width:510px}.portrait{position:relative;background:#b8bb86;aspect-ratio:1.1;overflow:hidden;border-radius:2px}.portrait canvas{display:block;width:100%;height:100%}.portrait .caption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#273a22b9);padding:55px 24px 20px;color:#fff;font-family:Georgia;font-style:italic;font-size:18px}.quote{padding:72px 8%;background:#274735;color:#fcf5e3;display:flex;justify-content:space-between;gap:35px;align-items:center}.quote h2{font-size:clamp(38px,5vw,73px);max-width:850px;line-height:1.05;margin:0}.quote .button{background:#f8f2d9;color:#304d36;white-space:nowrap}.footer{padding:25px 6%;background:#f7f3e8;display:flex;justify-content:space-between;align-items:center;color:#6d7866;gap:14px;flex-wrap:wrap}.footer .brand{color:var(--ink);font-size:22px}@media(max-width:760px){header{padding:18px 5%}.nav{gap:12px}.nav>a:not(.button):not(.login){display:none}.hero{min-height:730px;height:100svh;align-items:flex-start}.hero:after{background:linear-gradient(180deg,rgba(249,246,232,.99) 0%,rgba(249,246,232,.94) 36%,rgba(249,246,232,.45) 58%,transparent 75%)}.hero-copy{margin:112px 6% 0;padding:0;max-width:440px}.hero h1{font-size:clamp(57px,13vw,90px);margin-top:17px}.hero p{font-size:16px;margin:20px 0}.story{grid-template-columns:1fr;padding:68px 6%;gap:35px}.tree-section{padding:70px 4%}.tree-grid{grid-template-columns:1fr}.profile{border-left:0;border-top:1px solid #dde0d2}.tree-stage{min-height:490px;padding:26px 15px}.tree-content{min-width:570px}.toolbar{padding:16px}.toolbar input{width:145px}.quote{align-items:flex-start;flex-direction:column;padding:60px 6%}.bottom-note{bottom:14px}.footer{padding:23px 5%}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -15,9 +15,103 @@ body:has(form input[type=email]) {background:#f6f3e8}
 form:has(input[type=email]){background:white;box-shadow:0 15px 55px #244f3810}
 form button[type=submit]{background:#254e38;color:white}
 
+.language-bar{display:flex;justify-content:flex-end;background:#f7f3e8;padding:12px 5%}
+.language-switch,.kinwood .nav .language-switch{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font:600 13px/1.2 Arial,sans-serif;border:1px solid #35594152;
+  border-radius:24px;padding:9px 13px;background:#fcfaefdf;color:#214931;cursor:pointer
+}
+.language-switch:hover,.kinwood .nav .language-switch:hover{background:#e1eadb}
+.language-switch b{display:none}
+.kinwood .brand{white-space:nowrap;letter-spacing:-.7px}
+.kinwood .nav{gap:clamp(12px,2vw,28px)}
+.kinwood[lang=mn] .hero h1{font-size:clamp(62px,7.35vw,113px);line-height:1.04}
+.kinwood[lang=mn] .hero-copy{max-width:52%}
+.kinwood[lang=mn] .hero p{max-width:400px}
+.kinwood .nav a,.kinwood .nav button{white-space:nowrap}
+@media(max-width:1000px){.kinwood .nav a[href="#facts"]{display:none}}
+@media(max-width:760px){
+  .kinwood[lang=mn] .hero-copy{max-width:90%}
+  .kinwood[lang=mn] .hero h1{font-size:clamp(43px,11.7vw,75px)}
+  .kinwood .hero p{margin:16px 0}
+  .kinwood .nav .language-switch{padding:8px}
+  .kinwood .language-switch span{display:none}
+  .kinwood .language-switch b{display:inline}
+}
+@media(max-width:520px){
+  .kinwood header{padding:16px 4%}
+  .kinwood .brand{font-size:18px;gap:5px}
+  .kinwood .mark{width:26px;height:26px;font-size:16px}
+  .kinwood .nav{font-size:12px;gap:9px}
+  .kinwood .nav .button{padding:10px 9px}
+  .kinwood .nav .language-switch{font-size:11px;gap:4px;padding:7px}
+  .kinwood .actions{font-size:14px;gap:12px}
+  .kinwood .actions .button{padding:12px 14px}
+}
+@media(max-width:390px){
+  .kinwood .language-switch svg{display:none}
+  .kinwood .nav{gap:7px}
+  .kinwood .brand .mark{display:none}
+}
+@media(max-width:355px){
+  .kinwood header{padding-inline:3%}
+  .kinwood .brand{font-size:16px}
+  .kinwood .nav{font-size:11px;gap:5px}
+  .kinwood .nav .button{padding-inline:7px}
+  .kinwood .actions{font-size:13px}
+  .kinwood .actions .button{padding-inline:10px}
+}
+
 </style><body>
-<div class="kinwood"><header><a class="brand" href="#home"><span class="mark">✳</span>kinwood.</a><nav class="nav"><a href="#facts">Fun facts</a><a class="login" href="http://localhost:3030/login">Log in</a><a class="button" href="http://localhost:3030/signup">Sign up</a></nav></header><main><section class="hero" id="home"><canvas id="meadow" aria-label="An animated sunlit meadow with an apple tree and a family walking together" width="1280" height="790"></canvas><div class="hero-copy"><div class="eyebrow">A place for your story</div><h1>Every family<br>has <em>roots.</em></h1><p>Discover where you came from. Keep the stories that matter, and bring every branch of your family together.</p><div class="actions"><a class="button" href="http://localhost:3030/signup">Start your family tree</a><a class="subtle" href="#story">Discover Kinwood</a></div></div><div class="bottom-note">The little things become our stories.</div></section><section class="story" id="story"><div class="portrait"><canvas id="portrait" aria-label="A keepsake illustration of a person picking an apple" width="489" height="445"></canvas><div class="caption">Memories grow when we share them.</div></div><div><div class="eyebrow">A living family history</div><h2>Behind every<br><em>name.</em></h2><p>There is a face, a memory, and a story worth telling. Kinwood gives you a home for those stories — from your grandparents' earliest memories to the new branches of your family.</p><p>Follow the connections across generations and make your family history something you can explore together.</p><a class="button secondary" href="#facts">Discover a family fact</a></div></section><section id="facts" class="facts"><div class="eyebrow">Family facts · 0<!-- -->1<!-- --> / 03</div><div aria-live="polite"><h2>Sixteen branches</h2><p>Go back four generations and your tree has 16 places for great-great-grandparents. The same ancestor can fill more than one place.</p></div><button class="button secondary">Next fact →</button></section><section class="quote"><h2>Make your past part of your future.</h2><a class="button" href="http://localhost:3030/signup">Sign up</a></section></main><footer class="footer"><a class="brand" href="#home">✳ kinwood.</a><span>Ургийн мод</span><a href="#home">Back to top ↑</a></footer></div>
+<template id="mn"><div class="kinwood" lang="mn"><header><a class="brand" href="#home"><span class="mark">✳</span>7 Generation</a><nav class="nav" aria-label="Үндсэн цэс"><a href="#facts">Сонирхолтой баримт</a><button type="button" class="language-switch" lang="en" aria-label="English"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4" ry="10"></ellipse><path d="M2 12h20"></path></svg><span>English</span><b aria-hidden="true">EN</b></button><a class="login" href="http://localhost:3030/login">Нэвтрэх</a><a class="button" href="http://localhost:3030/signup">Бүртгүүлэх</a></nav></header><main><section class="hero" id="home"><canvas id="meadow" aria-label="Нарлаг нугад алимны модны дэргэд алхаж буй гэр бүл"  ></canvas><div class="hero-copy"><div class="eyebrow">Танай гэр бүлийн түүх</div><h1>Удам нэгтэй,<br><em>үндэс нэгтэй.</em></h1><p>Удам угсаагаа таньж, нандин дурсамжаа хадгалаарай. Гэр бүлийнхээ үе үеийнхнийг нэг модонд холбоорой.</p><div class="actions"><a class="button" href="http://localhost:3030/signup">Ургийн модоо бүтээх</a><a class="subtle" href="#story">Дэлгэрэнгүй</a></div></div><div class="bottom-note">Жижигхэн мөчүүд түүх болон үлддэг.</div></section><section class="story" id="story"><div class="portrait"><canvas id="portrait" aria-label="Хүүхэдтэйгээ алим түүж буй хүн"  ></canvas><div class="caption">Хуваалцах тусам дурсамж амилдаг.</div></div><div><div class="eyebrow">Үе дамжсан түүх</div><h2>Нэр бүрийн<br><em>цаана түүх бий.</em></h2><p>Өвөө, эмээгийн тань багын дурсамжаас эхлээд гэр бүлд шинээр мэндэлсэн бяцхан үрс хүртэл хүн бүр өөрийн гэсэн түүхтэй.</p><p>7 Generation дээр ураг төрлийн холбоогоо тэмдэглэж, гэр бүлийнхээ түүхийг хамтдаа нээгээрэй.</p><a class="button secondary" href="#facts">Сонирхолтой баримт унших</a></div></section><section id="facts" class="facts"><div class="eyebrow">Сонирхолтой баримт<!-- --> · 0<!-- -->1<!-- --> / 03</div><div aria-live="polite"><h2>Арван зургаан салаа</h2><p>Өөрөөсөө дөрвөн үе дээш тоолоход ургийн модонд тань 16 өвөг дээдсийн орон зай бий. Заримдаа нэг хүн хэд хэдэн салаанд давхар багтдаг.</p></div><button class="button secondary">Дараагийн баримт<!-- --> →</button></section><section class="quote"><h2>Удмынхаа түүхийг хойч үедээ үлдээгээрэй.</h2><a class="button" href="http://localhost:3030/signup">Бүртгүүлэх</a></section></main><footer class="footer"><a class="brand" href="#home">✳ 7 Generation</a><span>Ургийн мод</span><a href="#home">Дээш буцах<!-- --> ↑</a></footer></div></template>
+<template id="en"><div class="kinwood" lang="en"><header><a class="brand" href="#home"><span class="mark">✳</span>7 Generation</a><nav class="nav" aria-label="Main navigation"><a href="#facts">Fun facts</a><button type="button" class="language-switch" lang="mn" aria-label="Монгол"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4" ry="10"></ellipse><path d="M2 12h20"></path></svg><span>Монгол</span><b aria-hidden="true">MN</b></button><a class="login" href="http://localhost:3030/login">Log in</a><a class="button" href="http://localhost:3030/signup">Sign up</a></nav></header><main><section class="hero" id="home"><canvas id="meadow" aria-label="A family walking together beside an apple tree in a sunlit meadow"  ></canvas><div class="hero-copy"><div class="eyebrow">A place for your story</div><h1>Every family<br>has <em>roots.</em></h1><p>Discover where you came from. Keep the stories that matter, and bring every branch of your family together.</p><div class="actions"><a class="button" href="http://localhost:3030/signup">Start your family tree</a><a class="subtle" href="#story">Discover 7 Generation</a></div></div><div class="bottom-note">The little things become our stories.</div></section><section class="story" id="story"><div class="portrait"><canvas id="portrait" aria-label="Picking apples with a child"  ></canvas><div class="caption">Memories grow when we share them.</div></div><div><div class="eyebrow">A living family history</div><h2>Behind every<br><em>name.</em></h2><p>From your grandparents’ earliest memories to the youngest members of your family, everyone has a story worth telling.</p><p>Follow the connections across generations and explore your family history together with 7 Generation.</p><a class="button secondary" href="#facts">Discover a family fact</a></div></section><section id="facts" class="facts"><div class="eyebrow">Family facts<!-- --> · 0<!-- -->1<!-- --> / 03</div><div aria-live="polite"><h2>Sixteen branches</h2><p>Go back four generations and your tree has 16 places for great-great-grandparents. The same ancestor can fill more than one place.</p></div><button class="button secondary">Next fact<!-- --> →</button></section><section class="quote"><h2>Make your past part of your future.</h2><a class="button" href="http://localhost:3030/signup">Sign up</a></section></main><footer class="footer"><a class="brand" href="#home">✳ 7 Generation</a><span>Family tree</span><a href="#home">Back to top<!-- --> ↑</a></footer></div></template>
+<div id="preview"></div>
 <script>
+const facts={
+  mn:[
+    ["Арван зургаан салаа","Өөрөөсөө дөрвөн үе дээш тоолоход ургийн модонд тань 16 өвөг дээдсийн орон зай бий. Заримдаа нэг хүн хэд хэдэн салаанд давхар багтдаг."],
+    ["Нэг үеийн зөрүү","Таны үеэлийн хүүхэд танаас нэг үе доор бичигдэнэ. Харин таны хүүхэд, үеэлийн тань хүүхэд хоёр нэг үеийнхэн юм."],
+    ["Нэгэн угсаа","Таны өвөө, эмээгийн ах, эгч, дүү нарын ач, зээ нар тантай нэг үеийнхэн. Тэдний тухай өвөө, эмээгээсээ асуугаарай."]
+  ],
+  en:[
+    ["Sixteen branches","Go back four generations and your tree has 16 places for great-great-grandparents. The same ancestor can fill more than one place."],
+    ["One generation apart","Your cousin’s child sits one generation below you on the tree. Your child and your cousin’s child belong to the same generation."],
+    ["A shared beginning","The grandchildren of your grandparents’ siblings belong to your generation. Ask a grandparent about their siblings to start tracing those branches."]
+  ]
+};
+
+
+let index=0,language="mn";
+const key="7generation.language";
+try{if(localStorage.getItem(key)==="en")language="en"}catch{}
+const preview=document.querySelector('#preview');
+function showFact(){
+ const box=preview.querySelector('#facts');
+ box.querySelector('.eyebrow').textContent=(language==="mn"?"Сонирхолтой баримт":"Family facts")+' · 0'+(index+1)+' / 03';
+ box.querySelector('h2').textContent=facts[language][index][0];
+ box.querySelector('p').textContent=facts[language][index][1];
+}
+function render(){
+ document.documentElement.lang=language;
+ document.title="7 Generation — "+(language==="mn"?"Ургийн мод":"Family tree");
+ const page=document.getElementById(language).content.cloneNode(true);
+ for(const canvas of preview.querySelectorAll('canvas')){
+   const target=page.querySelector('#'+canvas.id);
+   canvas.setAttribute('aria-label',target.getAttribute('aria-label'));
+   target.replaceWith(canvas);
+ }
+ preview.replaceChildren(page);
+ showFact();
+ preview.querySelector('#facts button').onclick=()=>{index=(index+1)%3;showFact()};
+ preview.querySelector('.language-switch').onclick=()=>{
+   language=language==="mn"?"en":"mn";
+   try{localStorage.setItem(key,language)}catch{}
+   render();
+   preview.querySelector('.language-switch').focus({preventScroll:true});
+ };
+}
+render();
+</script><script>
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function randomGenerator(seed){return ()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}}
 function art(canvas,isPortrait=false){const c=canvas.getContext('2d');let w,h,ratio=1,staticLayer;const rand=randomGenerator(isPortrait?41:129);const grass=Array.from({length:2400},()=>[rand(),rand(),rand(),rand()]);const flecks=Array.from({length:75},()=>[rand(),rand(),rand(),rand()]);function resize(){const b=canvas.getBoundingClientRect();if(!b.width||!b.height)return;ratio=Math.min(devicePixelRatio||1,1.6);canvas.width=Math.round(b.width*ratio);canvas.height=Math.round(b.height*ratio);w=b.width;h=b.height;staticLayer=document.createElement('canvas');staticLayer.width=canvas.width;staticLayer.height=canvas.height;paint(staticLayer.getContext('2d'));draw(0)}
@@ -208,18 +302,4 @@ const observer=new ResizeObserver(resize);observer.observe(canvas);resize();if(!
 
 art(document.getElementById("meadow"));art(document.getElementById("portrait"),true);
 
-const facts=[
-  ["Sixteen branches","Go back four generations and your tree has 16 places for great-great-grandparents. The same ancestor can fill more than one place."],
-  ["One generation apart","A first cousin’s child is your first cousin once removed. The word “removed” counts the generations between you."],
-  ["A shared beginning","Second cousins share great-grandparents. Ask a grandparent about their siblings to start tracing those branches."]
-];
-
-let index=0;
-const box=document.querySelector('#facts');
-box.querySelector('button').onclick=()=>{
- index=(index+1)%facts.length;
- box.querySelector('.eyebrow').textContent='Family facts · 0'+(index+1)+' / 03';
- box.querySelector('h2').textContent=facts[index][0];
- box.querySelector('p').textContent=facts[index][1];
-};
 </script></body></html>

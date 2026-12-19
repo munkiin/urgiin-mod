@@ -1,5 +1,6 @@
 "use client";
 
+import {useLanguage} from "@/app/language";
 import { useMemo } from "react";
 import { Person } from "../../types/person.type";
 import { PersonCard } from "./PersonCard";
@@ -15,6 +16,7 @@ export function TreeView({
   selectedPersonId,
   onSelectPerson,
 }: TreeViewProps) {
+  const {t,mn}=useLanguage();
   const personMap = useMemo(() => {
     const map = new Map<string, Person>();
     for (const p of people) {
@@ -77,7 +79,7 @@ export function TreeView({
   if (people.length === 0) {
     return (
       <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center text-sm text-slate-400">
-        Энэ ургийн модонд хараахан хүн бүртгэгдээгүй байна.
+        {t("No one has been added to this tree yet.")}
       </div>
     );
   }
@@ -95,10 +97,10 @@ export function TreeView({
           <div className="bg-slate-50/80 border border-slate-200 rounded-2xl p-4 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
-                {gen.level + 1}-р үе
+                {mn ? (gen.level+1)+"-р үе" : "Generation "+(gen.level+1)}
               </span>
               <span className="text-xs text-slate-400">
-                {gen.members.length} хүн
+                {gen.members.length} {mn?"хүн":gen.members.length===1?"person":"people"}
               </span>
             </div>
 

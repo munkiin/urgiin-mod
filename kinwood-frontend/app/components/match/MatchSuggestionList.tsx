@@ -1,5 +1,6 @@
 "use client";
 
+import {useLanguage} from "@/app/language";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { MatchSuggestion } from "../../types/suggestion.type";
@@ -13,7 +14,7 @@ interface MatchSuggestionListProps {
 }
 
 function getPersonLabel(ref: string | Person): string {
-  if (typeof ref === "string") return `Хүн #${ref.slice(-4)}`;
+  if (typeof ref === "string") return `#${ref.slice(-4)}`;
   return ref.birthYear ? `${ref.fullName} (${ref.birthYear})` : ref.fullName;
 }
 
@@ -22,6 +23,7 @@ export function MatchSuggestionList({
   isAdmin,
   onUpdated,
 }: MatchSuggestionListProps) {
+  const {t}=useLanguage();
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState("");
 
@@ -40,7 +42,7 @@ export function MatchSuggestionList({
       onUpdated?.();
     } catch (err: unknown) {
       setError(
-        err instanceof Error ? err.message : "Үйлдэл хийхэд алдаа гарлаа."
+        err instanceof Error ? err.message : t("Could not complete this action.")
       );
     } finally {
       setBusyId(null);
@@ -51,24 +53,24 @@ export function MatchSuggestionList({
     <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="text-base font-bold text-slate-900">
-          Холболтын санал ({suggestions.length})
+          {t("Suggested matches (")}{suggestions.length})
         </h2>
         {!isAdmin && (
           <span className="text-[11px] text-slate-400">
-            Зөвхөн Admin батална
+            {t("Only admins can approve")}
           </span>
         )}
       </div>
 
       {error && (
         <div className="bg-red-50 border border-red-200 text-red-600 text-xs p-2.5 rounded-xl">
-          {error}
+          {t(error)}
         </div>
       )}
 
       {suggestions.length === 0 ? (
         <p className="text-xs text-slate-400 py-4 text-center">
-          Одоогоор хүлээгдэж буй санал алга.
+          {t("No pending suggestions.")}
         </p>
       ) : (
         <div className="space-y-3">
@@ -87,17 +89,17 @@ export function MatchSuggestionList({
                     {getPersonLabel(item.targetPersonId)}
                   </p>
                   <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 capitalize">
-                    {item.status}
+                    {t(item.status)}
                   </span>
                 </div>
 
                 {item.reason && (
-                  <p className="text-xs text-slate-600">{item.reason}</p>
+                  <p className="text-xs text-slate-600">{t(item.reason)}</p>
                 )}
 
                 {typeof item.score === "number" && (
                   <p className="text-[11px] text-slate-400">
-                    Тохирох магадлал: {Math.round(item.score * 100)}%
+                    {t("Match probability:")} {Math.round(item.score * 100)}%
                   </p>
                 )}
 
@@ -109,7 +111,7 @@ export function MatchSuggestionList({
                       disabled={isBusy}
                       onClick={() => handleAction(item._id, "approve")}
                     >
-                      {isBusy ? "..." : "Батлах"}
+                      {isBusy ? "..." : t("Approve")}
                     </Button>
                     <Button
                       type="button"
@@ -118,7 +120,7 @@ export function MatchSuggestionList({
                       disabled={isBusy}
                       onClick={() => handleAction(item._id, "reject")}
                     >
-                      Татгалзах
+                      {t("Reject")}
                     </Button>
                   </div>
                 )}
