@@ -201,11 +201,29 @@ export function PedigreeView({
             />
           </>
         )}
-        <Pill
-          person={person}
-          selected={selectedPersonId === person._id}
-          onClick={() => onSelectPerson?.(person)}
-        />
+        <div className="relative">
+          <Pill
+            person={person}
+            selected={selectedPersonId === person._id}
+            onClick={() => onSelectPerson?.(person)}
+          />
+          {!!person.linkedSiblings?.length && (
+            <div className="absolute left-full top-1/2 flex -translate-y-1/2 items-center">
+              {person.linkedSiblings.map((s) => (
+                <div key={s._id} className="flex items-center">
+                  <div aria-hidden className="w-8 border-t-2 border-dashed border-sky-600" />
+                  <div
+                    title={`${s.fullName} · ${mn ? "холбогдсон ах/эгч/дүү" : "linked sibling"}`}
+                    className="w-[150px] rounded-full border-2 border-sky-600 bg-sky-50 px-3 py-1.5 text-center leading-tight"
+                  >
+                    <span className="block truncate text-xs font-bold text-slate-900">🔗 {s.fullName}</span>
+                    <span className="block text-[10px] text-sky-700">{s.birthYear ?? "—"}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     );
   }

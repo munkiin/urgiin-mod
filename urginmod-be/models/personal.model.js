@@ -33,6 +33,13 @@ const personSchema = new mongoose.Schema(
         ref: "Person",
       },
     ],
+    // Same real person recorded in another user's tree (set only after both sides approved)
+    linkedPersons: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Person",
+      },
+    ],
     contact: {
       phone: {
         type: String,

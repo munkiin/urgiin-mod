@@ -10,6 +10,7 @@ export interface Person {
   children: string[];
   spouses?: string[];
   siblings?: string[];
+  linkedSiblings?: Array<{ _id: string; fullName: string; birthYear?: number }>;
   createdAt?: string;
   updatedAt?: string;
 }

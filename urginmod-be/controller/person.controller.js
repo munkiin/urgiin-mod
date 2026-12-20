@@ -115,6 +115,19 @@ export const getTreePeople = async (req, res) => {
     const people = await PersonModel.find({ treeId: req.user.treeId }).lean();
     const isAdmin = req.user.role === "admin";
 
+    // Approved cross-tree links: only the linked user's own record (name, year), never their tree.
+    const linkedIds = people.filter((p) => p.userId).flatMap((p) => p.linkedPersons || []);
+    const linked = linkedIds.length
+      ? await PersonModel.find({ _id: { $in: linkedIds }, userId: { $ne: null } })
+          .select("fullName birthYear gender").lean()
+      : [];
+    const linkedById = new Map(linked.map((l) => [String(l._id), l]));
+    for (const person of people) {
+      person.linkedSiblings = person.userId
+        ? (person.linkedPersons || []).map((id) => linkedById.get(String(id))).filter(Boolean)
+        : [];
+    }
+
     const filteredPeople = people.map((person) => {
       const visibility = person.contact?.visibility || "tree_members";
       const isOwner = person.userId?.toString() === req.user._id.toString();

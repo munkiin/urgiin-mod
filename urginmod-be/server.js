@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import userRouter from "./route/user.route.js";
 import treeRouter from "./route/tree.route.js";
 import personRouter from "./route/person.route.js";
+import linkRouter from "./route/link.route.js";
 import matchRouter from "./route/match.route.js";
 
 const dir = fileURLToPath(new URL("./.local/", import.meta.url));
@@ -33,6 +34,7 @@ app.use(express.json());
 app.use("/",userRouter);
 app.use("/tree",treeRouter);
 app.use("/person",personRouter);
+app.use("/link",linkRouter);
 app.use("/",matchRouter);
 const server=app.listen(Number(process.env.API_PORT || 8081),"127.0.0.1",()=>{
   console.log("Kinwood API ready");

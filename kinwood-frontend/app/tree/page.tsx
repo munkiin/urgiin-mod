@@ -7,16 +7,15 @@ import { useFamilyCode } from "../context/FamilyCodeContext";
 import { personService } from "../services/person.service";
 import { matchService } from "../services/match.service";
 import { Person } from "../types/person.type";
-import { MatchSuggestion } from "../types/suggestion.type";
 import { AuditLog } from "../types/audit-log.type";
-import { CodeBadgeHeader, CodeCopyButtons } from "../components/common/CodeBadgeHeader";
+import { CodeBadgeHeader } from "../components/common/CodeBadgeHeader";
 import { RelativeForm } from "../components/tree/RelativeForm";
 import {apiRequest} from "../services/api";
 import type {VerifyCodeResponse} from "../services/tree.service";
 import { TreeView } from "../components/tree/TreeView";
 import { PedigreeView } from "../components/tree/PedigreeView";
 import { AddRelativesForm } from "../components/tree/AddRelativesForm";
-import { MatchSuggestionList } from "../components/match/MatchSuggestionList";
+import { FamilyLinkPanel } from "../components/match/FamilyLinkPanel";
 import { AuditLogHistory } from "../components/match/AuditLogHistory";
 
 function unwrapList<T>(res: T[] | Record<string, unknown>, key: string): T[] {
@@ -31,11 +30,11 @@ export default function TreePage() {
   const { setSession, isAdmin, activeTree } = useFamilyCode();
 
   const [people, setPeople] = useState<Person[]>([]);
-  const [suggestions, setSuggestions] = useState<MatchSuggestion[]>([]);
   const [logs, setLogs] = useState<AuditLog[]>([]);
   const [selectedPersonId, setSelectedPersonId] = useState<string | null>(null);
   const [view, setView] = useState<"pedigree" | "list">("pedigree");
-  const [menu, setMenu] = useState<"add" | "matches" | "history" | "codes" | null>("add");
+  const [menu, setMenu] = useState<"add" | "links" | "history" | null>("add");
+  const [linkCount, setLinkCount] = useState(0);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -46,9 +45,8 @@ export default function TreePage() {
     setError("");
     setLoading(true);
     try {
-      const [peopleRes, suggestionsRes, logsRes] = await Promise.allSettled([
+      const [peopleRes, logsRes] = await Promise.allSettled([
         personService.getPeople(treeId),
-        personService.getMatchSuggestions(treeId),
         matchService.getAuditLogs(treeId),
       ]);
 
@@ -61,14 +59,6 @@ export default function TreePage() {
             ? peopleRes.reason.message
             : t("Could not load family members.")
         );
-      }
-
-      if (suggestionsRes.status === "fulfilled") {
-        setSuggestions(
-          unwrapList<MatchSuggestion>(suggestionsRes.value, "suggestions")
-        );
-      } else {
-        setSuggestions([]);
       }
 
       if (logsRes.status === "fulfilled") {
@@ -100,8 +90,7 @@ export default function TreePage() {
 
   const menuItems = [
     ...(isAdmin ? [{ key: "add" as const, label: t("Add relatives") }] : []),
-    ...(isAdmin ? [{ key: "codes" as const, label: t("Login codes") }] : []),
-    { key: "matches" as const, label: `${t("Match suggestions")} (${suggestions.length})` },
+    { key: "links" as const, label: `${t("Relatives")}${linkCount ? ` (${linkCount})` : ""}` },
     { key: "history" as const, label: `${t("Change history")} (${logs.length})` },
   ];
   const activeMenu = menuItems.some((m) => m.key === menu) ? menu : null;
@@ -168,14 +157,7 @@ export default function TreePage() {
                 <AddRelativesForm treeId={treeId || ""} onSuccess={refreshAll} />
               )
             )}
-            {activeMenu === "codes" && isAdmin && <CodeCopyButtons />}
-            {activeMenu === "matches" && (
-              <MatchSuggestionList
-                suggestions={suggestions}
-                isAdmin={isAdmin}
-                onUpdated={refreshAll}
-              />
-            )}
+            {activeMenu === "links" && <FamilyLinkPanel onCount={setLinkCount} />}
             {activeMenu === "history" && (
               <AuditLogHistory
                 logs={logs}
