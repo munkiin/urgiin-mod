@@ -2,6 +2,9 @@ import { fork } from "node:child_process";
 import { createRequire } from "node:module";
 import { once } from "node:events";
 
+// Optional local settings (MONGODB_URI, JWT_SECRET); .env files are git-ignored.
+for (const file of [".env.local", ".env"]) { try { process.loadEnvFile(file); } catch {} }
+
 const require = createRequire(import.meta.url);
 const port = process.env.PORT || "3030";
 const url = "http://127.0.0.1:" + port;
