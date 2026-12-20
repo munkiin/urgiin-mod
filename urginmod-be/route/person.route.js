@@ -5,10 +5,11 @@ import {
   addRelative,
   getTreePeople,
 } from "../controller/person.controller.js";
-import { updatePerson} from "../controller/person.controller.js";
+import { createHousehold, updatePerson} from "../controller/person.controller.js";
 
 const router = express.Router();
 
+router.post("/household", userMiddleware, createHousehold);
 router.post("/self", userMiddleware, createSelfPerson);
 router.post("/relative", userMiddleware, addRelative);
 router.get("/all", userMiddleware, getTreePeople);

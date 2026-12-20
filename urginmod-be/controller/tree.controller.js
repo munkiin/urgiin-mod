@@ -2,7 +2,7 @@ import crypto from "crypto";
 import { TreeModel } from "../models/tree.model.js";
 import { UserModel } from "../models/user.model.js";
 
-const generateCode = () => crypto.randomBytes(3).toString("hex").toUpperCase();
+const generateCode = () => crypto.randomBytes(8).toString("hex").toUpperCase();
 
 export const createTree = async (req, res) => {
   try {
@@ -21,7 +21,7 @@ export const createTree = async (req, res) => {
 
     await UserModel.findByIdAndUpdate(req.user._id, {
       treeId: tree._id,
-      role: "admin",
+      role: "admin", personId:null, canEdit:false,
     });
 
     return res.status(200).json(tree);
@@ -50,14 +50,11 @@ export const joinTree = async (req, res) => {
 
     await UserModel.findByIdAndUpdate(req.user._id, {
       treeId: tree._id,
-      role,
+      role, personId:null, canEdit:false,
     });
 
     return res.status(200).json({
-      message: "success",
-      treeId: tree._id,
-      treeName: tree.name,
-      role,
+      ...sessionTree(tree,role),
     });
   } catch (error) {
     return res.status(400).json({ message: error.message });
@@ -67,11 +64,11 @@ export const joinTree = async (req, res) => {
 export const getMyTree = async (req, res) => {
   try {
     if (!req.user.treeId) {
-      return res.status(400).json({ message: "you don't join any family tree" });
+      return res.json({tree:null});
     }
 
     const tree = await TreeModel.findById(req.user.treeId);
-    return res.status(200).json(tree);
+    return res.json(tree ? sessionTree(tree,req.user.role) : {tree:null});
   } catch (error) {
     return res.status(400).json({ message: error.message });
   }
@@ -104,3 +101,8 @@ export const setMemberEditPermission = async (req, res) => {
     return res.status(400).json({ message: error.message });
   }
 };
+function sessionTree(tree,role){
+  const data=tree.toObject();
+  if(role!=="admin")delete data.adminCode;
+  return {tree:data,role:role==="admin"?"admin":"member"};
+}
