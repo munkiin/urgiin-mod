@@ -22,7 +22,7 @@ async function start() {
     (status, body) => status === 401 && body.includes("not have token"));
   const webReady = await probe(url, (status, body) => status === 200 && body.includes("7 Generation") && body.includes('id="meadow"'));
   if (!apiReady) {
-    api = fork("../urginmod-be/server.js", [], {env:{...process.env, API_PORT:"8081"}});
+    api = fork("./server/server.js", [], {env:{...process.env, API_PORT:"8081"}});
     api.once("exit", code => {
       if (code) process.exitCode = code;
       web?.kill();
